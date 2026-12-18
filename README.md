@@ -1,0 +1,48 @@
+# The Steward
+
+A VU meter with built-in intelligent gain staging. Put it last in the signal chain: it measures the
+program level, rides the gain to hold a target VU level, and catches stray peaks with a lookahead
+limiter. Mono and stereo VST3 (mono in -> stereo out also works).
+
+This is an independent design and is not affiliated with or endorsed by any hardware or software maker.
+
+## Controls
+
+| Control | What it does |
+|---|---|
+| On | Off = unity gain, no limiting (meters keep running) |
+| Auto Level | On = the rider holds the target level. Off = fixed Manual gain |
+| Limiter | Lookahead peak limiter at the Ceiling (1.5 ms lookahead) |
+| 0 VU = | The dBFS RMS level that reads 0 VU (default -18 dBFS) |
+| Target | Level to hold, -12 to +6 VU (default 0) |
+| Speed | How fast the gain moves (about 1 to 12 dB/s; cuts are twice as fast as boosts) |
+| Range | Maximum boost or cut, 3 to 24 dB |
+| Manual | Fixed gain used when Auto Level is off |
+| Ceiling | Limiter ceiling, -6 to 0 dBFS |
+| Gate | Below this loudness the rider holds its gain, so silence and pauses are not boosted |
+
+HOLD lights when the gate is holding the gain. LIMIT lights when the limiter is reducing gain.
+The bar shows the gain being applied. The readout shows short-term loudness in LUFS.
+
+## How it works
+
+* VU meters use a 300 ms second-order ballistic (about 1.5% overshoot) on the averaged rectified signal,
+  calibrated so a sine at the reference level reads 0 VU.
+* The rider measures K-weighted loudness (ITU-R BS.1770 filters) over 3 s, with a 0.4 s momentary
+  reading used to react to scene changes. Gain moves slowly with a small deadband so it does not pump.
+* The plugin reports the limiter latency (about 1.5 ms) to the host.
+
+See `docs/circuit-notes.md` for the design details.
+
+## Build
+
+Push to GitHub. The Actions workflow builds Windows, macOS and Linux VST3s with JUCE 8 and runs the
+DSP tests. The Windows run also produces `TheSteward-installer` (unsigned; SmartScreen will warn).
+
+Local build:
+
+    cmake -B build -DCMAKE_BUILD_TYPE=Release
+    cmake --build build --config Release
+    ctest --test-dir build -C Release
+
+Copy the `.vst3` from `build/TheSteward_artefacts/Release/VST3` to `C:\Program Files\Common Files\VST3`.
