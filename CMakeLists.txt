@@ -31,6 +31,7 @@ target_sources(TheSteward PRIVATE
     Source/PluginProcessor.h
     Source/PluginEditor.cpp
     Source/PluginEditor.h
+    Source/UserPresets.h
     Source/dsp/LevelRider.h)
 
 target_compile_definitions(TheSteward PUBLIC

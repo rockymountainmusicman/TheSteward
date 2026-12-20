@@ -34,6 +34,12 @@ The bar shows the gain being applied. The readout shows short-term loudness in L
 
 See `docs/circuit-notes.md` for the design details.
 
+## Presets
+The bar at the top of the window lists the factory presets and **Your presets**. **<** and **>** step through them. **Save** asks for
+a name and stores all the current settings in `Documents / uFx Presets / The Steward` (a small `.ufxpreset` file, safe to copy to another
+computer); **Delete** moves one of your presets to the trash, and **Open the presets folder** shows them. The same presets appear in
+the The Steward built into The Workshop.
+
 ## Build
 
 Push to GitHub. The Actions workflow builds Windows, macOS and Linux VST3s with JUCE 8 and runs the
