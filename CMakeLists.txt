@@ -18,8 +18,11 @@ juce_add_plugin(TheSteward
     COMPANY_NAME "TheSteward Audio"
     PLUGIN_MANUFACTURER_CODE Stwa
     PLUGIN_CODE Stwd
-    FORMATS VST3 Standalone
+    FORMATS VST3 Standalone AU
     PRODUCT_NAME "The Steward"
+    BUNDLE_ID com.ufxaudio.thesteward
+    MICROPHONE_PERMISSION_ENABLED TRUE
+    MICROPHONE_PERMISSION_TEXT "The Steward needs your audio input to process it."
     IS_SYNTH FALSE
     NEEDS_MIDI_INPUT FALSE
     NEEDS_MIDI_OUTPUT FALSE
