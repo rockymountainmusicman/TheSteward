@@ -15,7 +15,7 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(JUCE)
 
 juce_add_plugin(TheSteward
-    COMPANY_NAME "TheSteward Audio"
+    COMPANY_NAME "Umberfield Audio"
     PLUGIN_MANUFACTURER_CODE Stwa
     PLUGIN_CODE Stwd
     FORMATS VST3 Standalone AU
