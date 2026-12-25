@@ -45,6 +45,8 @@ target_sources(TheSteward PRIVATE
     Source/PluginEditor.cpp
     Source/PluginEditor.h
     Source/UserPresets.h
+    Source/Look.h
+    Source/StewardFonts.h
     Source/dsp/LevelRider.h)
 
 target_compile_definitions(TheSteward PUBLIC
