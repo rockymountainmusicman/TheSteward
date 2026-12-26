@@ -2,6 +2,7 @@
 
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "dsp/LevelRider.h"
+#include "bookends/Bookends.h"
 
 class TheStewardProcessor : public juce::AudioProcessor
 {
@@ -32,6 +33,7 @@ public:
     void setStateInformation (const void*, int) override;
 
     juce::AudioProcessorValueTreeState apvts;
+    umberfield::Bookends bookends { *this, apvts };   // the pedal's booster and Fetzer Valve, around the whole plugin
 
     // factory presets (applied by the editor)
     int getNumPresets() const;

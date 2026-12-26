@@ -1,5 +1,6 @@
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
+#include "bookends/BookendsStrip.h"
 
 using APF = juce::AudioParameterFloat;
 using APB = juce::AudioParameterBool;
@@ -40,7 +41,7 @@ TheStewardProcessor::TheStewardProcessor()
     : AudioProcessor (BusesProperties()
                           .withInput  ("Input",  juce::AudioChannelSet::stereo(), true)
                           .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
-      apvts (*this, nullptr, "STATE", createLayout())
+      apvts (*this, nullptr, "STATE", umberfield::Bookends::with (createLayout()))
 {
 }
 
@@ -71,6 +72,7 @@ steward::Params TheStewardProcessor::readParams() const
 
 void TheStewardProcessor::prepareToPlay (double sampleRate, int)
 {
+    bookends.prepare (sampleRate);
     rider.setTarget (readParams());
     rider.prepare (sampleRate);
     setLatencySamples (rider.getLatencySamples());
@@ -80,6 +82,7 @@ void TheStewardProcessor::prepareToPlay (double sampleRate, int)
 
 void TheStewardProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
 {
+    const auto bookended = bookends.around (buffer);
     juce::ScopedNoDenormals noDenormals;
     const int numCh = juce::jmin (buffer.getNumChannels(), 2);
     const int n = buffer.getNumSamples();
@@ -158,7 +161,7 @@ void TheStewardProcessor::applyPreset (int index)
             p->setValueNotifyingHost (p->convertTo0to1 (kv.second));
 }
 
-juce::AudioProcessorEditor* TheStewardProcessor::createEditor() { return new TheStewardEditor (*this); }
+juce::AudioProcessorEditor* TheStewardProcessor::createEditor() { return umberfield::withBookends (new TheStewardEditor (*this), apvts); }
 
 void TheStewardProcessor::getStateInformation (juce::MemoryBlock& dest)
 {
@@ -168,6 +171,7 @@ void TheStewardProcessor::getStateInformation (juce::MemoryBlock& dest)
 
 void TheStewardProcessor::setStateInformation (const void* data, int size)
 {
+    bookends.off();   // songs from before Bookends open without it
     if (auto xml = getXmlFromBinary (data, size))
         if (xml->hasTagName (apvts.state.getType()))
             apvts.replaceState (juce::ValueTree::fromXml (*xml));
